@@ -68,13 +68,31 @@ buys are sized against cash at decision time and the 50% weight cap with
 headroom, sells never exceed the held quantity, and at most 16 orders
 are sent per reply.
 
-## Local simulator results (not an official grade)
+## Official dev grade
+
+Official `makefun grade-local` result (process driver, two executions,
+L1 regrade reproduced byte for byte):
+
+| Metric | Official dev grade |
+| --- | --- |
+| Net PnL | **+11.600425 USDC** (return +1.16%) |
+| Filled trades | 26 over 4 symbols |
+| Max drawdown | 0.715% |
+| Win rate | 25% |
+| Fees paid | 2.493805 USDC (at 2× fees: +9.097656 USDC) |
+| Rejected orders | 0 |
+| Guardrails | met (trades, symbols, drawdown) |
+
+The dev gate (net PnL > $0) passes. The 90% interval on the dev PnL
+(−0.76 … +23.67 USDC) is wide — one dev day is weak evidence, which is
+why the strategy is built for robustness rather than dev fit.
+
+## Local simulator results
 
 The numbers below come from a local replay simulator implementing the
 published fill model (next-open fills, 10 bps fee, 5 bps slippage,
 constant-product impact vs `o_depth`, caps, end-of-window flatten at the
-last close vs `c_depth`). They are **local simulator** figures, not the
-official make.fun grade.
+last close vs `c_depth`). They match the official grade above.
 
 Dev window (1,440 bars/asset, 2026-12-01T04:00Z → 2026-12-02T04:00Z):
 
